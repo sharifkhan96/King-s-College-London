@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>King's campuses in 3D</title>
+<meta name="description" content="An explorable true-scale 3D model of central London around the King's College London campuses: Strand, Waterloo, Guy's and St Thomas'. Fly over, walk, cycle or ride in a black cab, step inside King's buildings and change floors, follow directions between buildings and rooms, read information boards with sources, and change the time of day. A 3D campus map or digital twin made from open laser-survey and map data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<canvas id="view" tabindex="0" aria-label="3D view of the campuses"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header><h1>King's campuses in 3D</h1><p>Unofficial student project, true scale</p></header>
+<div id="tools">
+  <div class="find"><input id="search" type="search" placeholder="Find a building or room" autocomplete="off" aria-label="Find a building or room"><ul id="hits" hidden></ul></div>
+  <div class="seg" id="modes" role="group" aria-label="Way of travelling"><button data-m="fly">Fly</button><button data-m="walk">Walk</button><button data-m="cycle">Cycle</button><button data-m="cab">Cab</button></div>
+  <details id="more"><summary>Options</summary>
+    <label class="time"><span id="clock">15:00</span><input id="hour" type="range" min="5" max="23" step="0.1" value="15" aria-label="Time of day"></label>
+    <div class="row"><button id="tour">Tour</button><button id="tint" aria-pressed="true">Highlight King's</button><button id="rain" aria-pressed="false">Rain</button><button id="photo">Hide panels</button></div>
+    <p>Show nearby</p><div class="row" id="near"><button data-p="food">Food and coffee</button><button data-p="bike">Bikes</button><button data-p="train">Trains</button><button data-p="shop">Shops</button><button data-p="study">Books</button><button data-p="service">Services</button></div>
+  </details>
+</div>
+<section id="nav" hidden aria-live="polite"><div><strong id="nt"></strong><span id="nd"></span></div><button id="ngo">Take me there</button><button id="nx" aria-label="End directions">×</button></section>
+<aside id="card" hidden><button id="close" aria-label="Close">×</button><h2 id="cn"></h2><p id="ca"></p><div id="ci"></div><p id="ch"></p><p id="cs"></p><div class="row"><button id="ce">Go inside</button><button id="cd">Directions</button><button id="cw">Walk from here</button></div></aside>
+<section id="room" hidden><strong id="rn"></strong><span id="rw"></span><em id="rs"></em></section>
+<div id="floors" hidden role="group" aria-label="Choose a floor"><p>Choose a floor</p><div id="fl"></div></div>
+<button id="act" hidden></button>
+<canvas id="map" width="380" height="380" aria-label="Map"></canvas>
+<p id="speed" hidden></p><p id="hint"></p>
+<div id="pad" hidden><button data-k="KeyA" aria-label="Left">←</button><button data-k="KeyW" aria-label="Forward">↑</button><button data-k="KeyS" aria-label="Back">↓</button><button data-k="KeyD" aria-label="Right">→</button></div>
+<nav id="places" aria-label="Campuses"></nav>
+<footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Heights © Environment Agency, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3</a>. Landmark text from <a href="https://en.wikipedia.org">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>
+<div id="load"><strong>Building central London</strong><progress id="bar" max="1" value="0"></progress><span id="pct">Starting</span></div>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+numpy
+scipy
+shapely>=2.1
+pyproj
+pillow
+tifffile
+imagecodecs
+mapbox_earcut
+pymupdf
