@@ -76,3 +76,7 @@ It uses Three.js with no build step.
 - Landmark summaries from Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each card links to its article.
 - Layouts of three buildings are traced from floor plans published by King's College London, which holds the rights to them. The plans themselves are not included.
 - Three.js, MIT.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). Map data, heights, Wikipedia text and the traced floor plans have their own terms, listed in [DATA-LICENSES.md](DATA-LICENSES.md).
